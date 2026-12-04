@@ -615,6 +615,11 @@
       <div class="kpis" id="pd-kpis"></div>
       <div class="note progress-legend"></div>
     </div>
+    <div class="card" id="dk-card">
+      <h2>🔎 ตรวจงานค้างรายหมอ <span class="note" style="margin:0">(ทุกเดือน ไม่จำกัดเดือนที่เลือก)</span></h2>
+      <div class="filters"><input id="dk-q" list="dl-doctors" autocomplete="off" placeholder="พิมพ์ชื่อหมอ เช่น Thanet" style="min-width:260px"> <button class="btn ghost sm" id="dk-clear">ล้าง</button> <button class="btn ghost sm" id="dk-line" style="display:none">📋 คัดลอกข้อความ (ส่ง LINE)</button></div>
+      <div id="dk-out" class="note">พิมพ์ชื่อหมอด้านบน ระบบจะแสดงงานที่ยังไม่ส่งทั้งหมดของหมอคนนั้น</div>
+    </div>
     <div class="card">
       <h2>งานค้างอยู่ที่แผนกไหน</h2>
       <div class="tablewrap"><table id="pd-dept-table"></table></div>
@@ -1183,7 +1188,7 @@ const API_URL_BUILT = "https://script.google.com/macros/s/AKfycbyK9U_ljXjTmq8hE5
 let API_URL = API_URL_BUILT;
 const API_URL_OK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
 try{ const u = localStorage.getItem('totu_api_url'); if(u && API_URL_OK.test(u)) API_URL = u; }catch(e){}
-const APP_VERSION = "2026-11-09 รุ่น 195 (คูปอง: ปุ่ม ปิดคูปอง (หมดแล้ว) — เติมใหม่เป็นก้อนใหม่ เปิดดูเคสของก้อนเก่าได้ · สั่ง Abutment: จำรหัสที่สั่งบ่อย ขึ้นปุ่มลัดให้กดสั่งซ้ำ · คูปอง: เตือนเมื่อใส่วันที่ยกยอดที่ล้างยอดใช้ไปทั้งหมด · คูปอง: ฟันซี่เดียวแบ่งหลายประเภท/บริการได้ · ตารางเวลา: ซ่อน AO เป็นค่าเริ่มต้น · ตารางเวลา: แมส (MON/TUCK) แสดงเฉพาะเวลาเข้า · Biotem Ti-base Regular แก้ขนาดเป็น Ø4.5 ตามฉลาก (ดูรหัส Tibs เป็นหลัก) · สั่ง Abutment: เพิ่ม Dentis Couple Abutment (S-LINE) · คูปอง: แสดงคลินิก/ซี่ฟัน/ระบบรากเทียมรายเคส ทั้งหน้าจอและ PDF/Excel · แก้ช่องติ๊กคลินิกชื่อซ้อนกัน · คูปองหมอ: ติ๊กเลือกคลินิกที่จะดู + รวมยอดที่ติ๊ก · อย่าลืม: แสดงระบบรากเทียมในแต่ละเคส · แนบไฟล์ STL ให้แล็บนอกโหลดจากลิงก์ · ลิงก์ให้แล็บนอกเช็กงาน/กดรับของ-ส่งกลับเอง (outlab.html) · คูปอง: ยกยอด ณ วันที่ — นับเฉพาะเคสที่รับหลังวันที่ยกยอด · รายงานสรุป: ติ๊กเลือก คูปอง / ไม่ใช่คูปอง · PDF สรุปแบบสั้น: รายการเคส + ค่าใช้จ่าย · รายงานสรุปไม่แสดงจำนวนงานค้าง · ไฟล์สรุป: รายการราคารวมในบรรทัดเดียวต่อเคส กระชับขึ้น · รายงานสรุปไม่แสดงสถานะ/วันส่งงานจริง · ราคาที่ใส่เองออกใน PDF/Excel อัตโนมัติ + ชนะกฎคูปองฟรี · รายการราคามีจำนวน × ราคาต่อหน่วย · รายการราคา: ปุ่มกดเลือกชื่อรายการ หรือพิมพ์เอง · แตกรายการราคาต่อเคส (Zirconia/implant/cementation/model) + รวม ออกใน PDF/Excel · พิมพ์ราคาแต่ละเคสเองได้ในตารางรายงานหมอ · ค้นหาในหน้าสถานะแผนกหาทุกเดือน/ทุกเคส · แสดงค่าใช้จ่ายต่อเคสในตารางรายงานหมอบนหน้าจอ · ใส่ราคาสรุปเองในรายงานหมอ · สรุปหมอเลือกงานใหม่/งานแก้ · ปุ่ม ✓ ส่งแล้ว ในรายการค้างนาน · ขาดงานบ่อยขึ้นแดง · แมสไม่นับสาย · ตารางเวลาแยกกลุ่มแมส · ตารางเวลาซ่อนชื่อได้ · รายการสั่ง Osstem Transfer Abutment รหัส TSTA ใหม่ · รายการสั่ง Neodent ตามใบสั่งสินค้าจริง · PDF สรุปคูปองไม่ขึ้นหน้าใหม่ทุกคลินิก · คูปองรายหมอแยกสถานะ รออนุมัติ/อนุมัติ/ใช้แล้ว คนละสี · ฟอร์มรับงาน Surgical Guide (3Shape) · หน้าคลินิกแสดงส่งมอบแล้วเมื่อขั้นตอน DELIVERY เสร็จ · แชทลบอัตโนมัติทุกเที่ยงคืน · ตารางเวลาเข้า-ออกงานรายคน รายวัน + คัดลอกส่ง LINE · เปลี่ยนประเภทคูปองของเคสได้ในรายการเคสรายหมอ · แยกคลินิกรหัสคล้ายกัน เช่น BPDC/BWDC ไม่รวมคูปองกัน · แก้ประเภทคูปองในประวัติการให้คูปองได้ · ห้องประชุมในผังแล็บ เปิดแชททั้งร้าน · ใบเตือน: ช่องเซ็น กรรมการบริษัท + ใช้ชื่อจริงภาษาไทย · ใบเตือนแบบติ๊ก + พิมพ์ A4 · ใบเตือนพนักงาน: คลิกตัวละครในผังแล็บ (แอดมิน/CEO) · เมนู 🔔 แจ้ง: แจ้งปัญหาเคส ไฟล์มีปัญหา/ระงับ/ยกเลิก · DEW เช็กอินได้ทุกที่ · คนส่งของเช็กอินที่ไหนก็ได้ · ผังแล็บจัดห้องตามที่กำหนด + ซ่อน CEO + ไฟเขียวคนเช็กอิน · กำหนดเวลาเข้า-เลิกงาน/ผ่อนผัน/วันหยุด ปรับได้ แสดงสาย-ออกก่อน · ตั้งตำแหน่งแล็บจากพิกัดที่วางได้ · แผนผังแล็บ + ลงเวลาเข้า-ออกงานตามรัศมีแล็บ · หน้าลูกค้า: เคสที่ส่งออกแล้วแยกเป็นรายเดือน เลือกเดือน/ปีได้ · หน้าลูกค้า: ปุ่มดูเคสที่ส่งออกแล้ว · โน้ต Abutment (ไซด์ที่สั่ง) แสดงในหน้าลูกค้า · หมายเหตุการให้คูปองแสดงในหน้าลูกค้า · อัปเดตระบบ: ดูเวอร์ชันล่าสุด+รายละเอียด · คูปองของหมอในหน้าลูกค้า · สรุปประจำวัน+ส่ง LINE · ลูกค้าส่งงานออนไลน์ · ปรับหน้าตาใหม่ ขาว-ดำ + โลโก้บริษัท · Premill เสร็จ → เคสวนกลับไปสแกน/ออกแบบรอบ 2 ก่อนกลึงครอบ · ใช้ของแล็บหมวด Premill → ส่งเคสเข้า MILLING Premill อัตโนมัติ · MegaGen AnyRidge Standard + Ti blank · MegaGen BlueDiamond NC/RC ครบตามแคตตาล็อก (Octa/Bridge, Ti blank, AXA, EZ Post) · รหัสเว็บลูกค้าเฉพาะหมอ (หมอทำหลายคลินิก) · แคตตาล็อก Abutment: Camlog CONELOG Ti-base CAD/CAM · แก้ปุ่ม เปิดใช้ขั้นตอนนี้ ของ MILLING lane ให้เคสเข้าคิวจริง · 💰 รายรับ-รายจ่าย เฉพาะ CEO · ปุ่ม 📊 ภาพรวมคงเหลือในคลัง · สิทธิ์ แผนกสต็อก: เพิ่ม/ลดของได้ ไม่เห็นราคา · ประวัติเพิ่ม/ลดจำนวนคลัง ใครทำ เมื่อไหร่ เหตุผล · เลือกใช้ของแล็บในฟอร์ม Abutment ดึงโค้ด+ชื่อ และตัดคลัง · ช่องโค้ดสินค้าในคลัง · นำเข้าคลังเดิมจากไฟล์ Material 2026 + หมวดของ · Point Implant: Cemented Abutment ตามแคตตาล็อกจริง · 📦 คลัง / สั่งของ · ปุ่มลบรายชื่อลงทะเบียน · ปุ่มลบรหัสคลินิก · แท็บ 🌐 เว็บลูกค้า: จับคู่ชื่อคลินิกกับเคสให้ เห็นจำนวนเคสและชื่อใกล้เคียง) ตอนเพิ่มคูปอง • คูปอง: คลินิกชื่อเกือบเหมือนกัน (หมอ/ไม่หมอ) รวมเป็นกระเป๋าเดียว • ทุกแผนกเห็นว่างานอยู่แผนกไหนกับใคร • Dentis Link Regular/Narrow • MegaGen • WEGO/Warantec/SIC/Point/Neodent Zi/DIO • Straumann Variobase • Abutment: ระบุซี่ที่ใช้ของแต่ละรหัสได้ • สั่งได้หลายรหัส • คูปอง: สรุปรายคลินิก) • ต้องใช้ backend v20";
+const APP_VERSION = "2026-11-09 รุ่น 197 (Abutment: คลินิกกดยืนยันไซส์/ขอเปลี่ยนจากหน้าสถานะงาน ฝั่งเราเห็นทันที (แจ้งเตือน + ตารางรอ Abutment) · งานค้าง: ช่อง ตรวจงานค้างรายหมอ — พิมพ์ชื่อหมอ เห็นงานค้างทุกเดือน + Abutment รอ + แล็บนอก + คัดลอกส่ง LINE · คูปอง: ปุ่ม ปิดคูปอง (หมดแล้ว) — เติมใหม่เป็นก้อนใหม่ เปิดดูเคสของก้อนเก่าได้ · สั่ง Abutment: จำรหัสที่สั่งบ่อย ขึ้นปุ่มลัดให้กดสั่งซ้ำ · คูปอง: เตือนเมื่อใส่วันที่ยกยอดที่ล้างยอดใช้ไปทั้งหมด · คูปอง: ฟันซี่เดียวแบ่งหลายประเภท/บริการได้ · ตารางเวลา: ซ่อน AO เป็นค่าเริ่มต้น · ตารางเวลา: แมส (MON/TUCK) แสดงเฉพาะเวลาเข้า · Biotem Ti-base Regular แก้ขนาดเป็น Ø4.5 ตามฉลาก (ดูรหัส Tibs เป็นหลัก) · สั่ง Abutment: เพิ่ม Dentis Couple Abutment (S-LINE) · คูปอง: แสดงคลินิก/ซี่ฟัน/ระบบรากเทียมรายเคส ทั้งหน้าจอและ PDF/Excel · แก้ช่องติ๊กคลินิกชื่อซ้อนกัน · คูปองหมอ: ติ๊กเลือกคลินิกที่จะดู + รวมยอดที่ติ๊ก · อย่าลืม: แสดงระบบรากเทียมในแต่ละเคส · แนบไฟล์ STL ให้แล็บนอกโหลดจากลิงก์ · ลิงก์ให้แล็บนอกเช็กงาน/กดรับของ-ส่งกลับเอง (outlab.html) · คูปอง: ยกยอด ณ วันที่ — นับเฉพาะเคสที่รับหลังวันที่ยกยอด · รายงานสรุป: ติ๊กเลือก คูปอง / ไม่ใช่คูปอง · PDF สรุปแบบสั้น: รายการเคส + ค่าใช้จ่าย · รายงานสรุปไม่แสดงจำนวนงานค้าง · ไฟล์สรุป: รายการราคารวมในบรรทัดเดียวต่อเคส กระชับขึ้น · รายงานสรุปไม่แสดงสถานะ/วันส่งงานจริง · ราคาที่ใส่เองออกใน PDF/Excel อัตโนมัติ + ชนะกฎคูปองฟรี · รายการราคามีจำนวน × ราคาต่อหน่วย · รายการราคา: ปุ่มกดเลือกชื่อรายการ หรือพิมพ์เอง · แตกรายการราคาต่อเคส (Zirconia/implant/cementation/model) + รวม ออกใน PDF/Excel · พิมพ์ราคาแต่ละเคสเองได้ในตารางรายงานหมอ · ค้นหาในหน้าสถานะแผนกหาทุกเดือน/ทุกเคส · แสดงค่าใช้จ่ายต่อเคสในตารางรายงานหมอบนหน้าจอ · ใส่ราคาสรุปเองในรายงานหมอ · สรุปหมอเลือกงานใหม่/งานแก้ · ปุ่ม ✓ ส่งแล้ว ในรายการค้างนาน · ขาดงานบ่อยขึ้นแดง · แมสไม่นับสาย · ตารางเวลาแยกกลุ่มแมส · ตารางเวลาซ่อนชื่อได้ · รายการสั่ง Osstem Transfer Abutment รหัส TSTA ใหม่ · รายการสั่ง Neodent ตามใบสั่งสินค้าจริง · PDF สรุปคูปองไม่ขึ้นหน้าใหม่ทุกคลินิก · คูปองรายหมอแยกสถานะ รออนุมัติ/อนุมัติ/ใช้แล้ว คนละสี · ฟอร์มรับงาน Surgical Guide (3Shape) · หน้าคลินิกแสดงส่งมอบแล้วเมื่อขั้นตอน DELIVERY เสร็จ · แชทลบอัตโนมัติทุกเที่ยงคืน · ตารางเวลาเข้า-ออกงานรายคน รายวัน + คัดลอกส่ง LINE · เปลี่ยนประเภทคูปองของเคสได้ในรายการเคสรายหมอ · แยกคลินิกรหัสคล้ายกัน เช่น BPDC/BWDC ไม่รวมคูปองกัน · แก้ประเภทคูปองในประวัติการให้คูปองได้ · ห้องประชุมในผังแล็บ เปิดแชททั้งร้าน · ใบเตือน: ช่องเซ็น กรรมการบริษัท + ใช้ชื่อจริงภาษาไทย · ใบเตือนแบบติ๊ก + พิมพ์ A4 · ใบเตือนพนักงาน: คลิกตัวละครในผังแล็บ (แอดมิน/CEO) · เมนู 🔔 แจ้ง: แจ้งปัญหาเคส ไฟล์มีปัญหา/ระงับ/ยกเลิก · DEW เช็กอินได้ทุกที่ · คนส่งของเช็กอินที่ไหนก็ได้ · ผังแล็บจัดห้องตามที่กำหนด + ซ่อน CEO + ไฟเขียวคนเช็กอิน · กำหนดเวลาเข้า-เลิกงาน/ผ่อนผัน/วันหยุด ปรับได้ แสดงสาย-ออกก่อน · ตั้งตำแหน่งแล็บจากพิกัดที่วางได้ · แผนผังแล็บ + ลงเวลาเข้า-ออกงานตามรัศมีแล็บ · หน้าลูกค้า: เคสที่ส่งออกแล้วแยกเป็นรายเดือน เลือกเดือน/ปีได้ · หน้าลูกค้า: ปุ่มดูเคสที่ส่งออกแล้ว · โน้ต Abutment (ไซด์ที่สั่ง) แสดงในหน้าลูกค้า · หมายเหตุการให้คูปองแสดงในหน้าลูกค้า · อัปเดตระบบ: ดูเวอร์ชันล่าสุด+รายละเอียด · คูปองของหมอในหน้าลูกค้า · สรุปประจำวัน+ส่ง LINE · ลูกค้าส่งงานออนไลน์ · ปรับหน้าตาใหม่ ขาว-ดำ + โลโก้บริษัท · Premill เสร็จ → เคสวนกลับไปสแกน/ออกแบบรอบ 2 ก่อนกลึงครอบ · ใช้ของแล็บหมวด Premill → ส่งเคสเข้า MILLING Premill อัตโนมัติ · MegaGen AnyRidge Standard + Ti blank · MegaGen BlueDiamond NC/RC ครบตามแคตตาล็อก (Octa/Bridge, Ti blank, AXA, EZ Post) · รหัสเว็บลูกค้าเฉพาะหมอ (หมอทำหลายคลินิก) · แคตตาล็อก Abutment: Camlog CONELOG Ti-base CAD/CAM · แก้ปุ่ม เปิดใช้ขั้นตอนนี้ ของ MILLING lane ให้เคสเข้าคิวจริง · 💰 รายรับ-รายจ่าย เฉพาะ CEO · ปุ่ม 📊 ภาพรวมคงเหลือในคลัง · สิทธิ์ แผนกสต็อก: เพิ่ม/ลดของได้ ไม่เห็นราคา · ประวัติเพิ่ม/ลดจำนวนคลัง ใครทำ เมื่อไหร่ เหตุผล · เลือกใช้ของแล็บในฟอร์ม Abutment ดึงโค้ด+ชื่อ และตัดคลัง · ช่องโค้ดสินค้าในคลัง · นำเข้าคลังเดิมจากไฟล์ Material 2026 + หมวดของ · Point Implant: Cemented Abutment ตามแคตตาล็อกจริง · 📦 คลัง / สั่งของ · ปุ่มลบรายชื่อลงทะเบียน · ปุ่มลบรหัสคลินิก · แท็บ 🌐 เว็บลูกค้า: จับคู่ชื่อคลินิกกับเคสให้ เห็นจำนวนเคสและชื่อใกล้เคียง) ตอนเพิ่มคูปอง • คูปอง: คลินิกชื่อเกือบเหมือนกัน (หมอ/ไม่หมอ) รวมเป็นกระเป๋าเดียว • ทุกแผนกเห็นว่างานอยู่แผนกไหนกับใคร • Dentis Link Regular/Narrow • MegaGen • WEGO/Warantec/SIC/Point/Neodent Zi/DIO • Straumann Variobase • Abutment: ระบุซี่ที่ใช้ของแต่ละรหัสได้ • สั่งได้หลายรหัส • คูปอง: สรุปรายคลินิก) • ต้องใช้ backend v20";
 // ============================================================
 
 // ---------- Load embedded data ----------
@@ -2770,6 +2775,8 @@ function computeAlerts(){
     ABUTMENTS.filter(a=>a.status === 'requested' || a.status === 'ordered').forEach(a=>{
       const o = orderById(a.order_id); if(!o) return;
       const od = abutOverdue(a), days = abutDays(a), tag = String(o.case_id || '');
+      const rp = a.status === 'requested' ? abutReplyOf(a) : null;      // the clinic answered about the size
+      if(rp && rp.same) out.push({id:'abutrep:' + a.order_id + ':' + rp.answer + ':' + (rp.at || ''), kind:'abutrep', level:rp.answer === 'change' ? 3 : 1, icon:'🔩', text:'คลินิก' + (rp.answer === 'change' ? 'ขอเปลี่ยนไซส์ Abutment เคส ' + tag + ': ' + (rp.msg || '') : 'ยืนยันไซส์ Abutment เคส ' + tag + ' แล้ว — สั่งได้เลย'), orderId:a.order_id});
       if(od) out.push({id:'abutlate:' + a.order_id, kind:'abutlate', level:3, icon:'🔩', text:'Abutment เคส ' + tag + ' เลยวันที่คาดว่าจะมา ' + od + ' วัน', orderId:a.order_id});
       else if(a.status === 'requested') out.push({id:'abutreq:' + a.order_id, kind:'abutreq', level:2, icon:'🔩', text:'รอสั่ง Abutment เคส ' + tag + (days ? ' (ขอมา ' + days + ' วัน)' : '') + (a.note ? ' • ' + a.note : ''), orderId:a.order_id});
     });
@@ -3732,6 +3739,18 @@ function parseToothFromText(){
 // ---------- Order Abutment: request, order details, waiting list ----------
 const AB_STATUS = {requested:'รอสั่ง', ordered:'สั่งแล้ว รอของ', received:'ได้รับของแล้ว', cancelled:'ยกเลิก'};
 const AB_BADGE = {requested:'b-wait', ordered:'b-prog', received:'b-done', cancelled:'b-hold'};
+// what the clinic answered on its status page about the abutment size (backend v61): ok / change + message. Only valid while the spec is the one the clinic saw
+function abutReplyOf(a){
+  const rec = a && DEP_OVERRIDES[a.order_id] && DEP_OVERRIDES[a.order_id]['_abut_reply']; if(!rec || !rec.status) return null;
+  try{ const v = JSON.parse(rec.status); return v && (v.answer === 'ok' || v.answer === 'change') ? Object.assign({}, v, {same: String(v.spec || '') === String(a.spec || '').slice(0, 400)}) : null; }catch(e){ return null; }
+}
+function abutReplyChip(a){
+  if(a.status !== 'requested') return '';
+  const r = abutReplyOf(a); if(!r) return '';
+  const when = r.at ? ' • ' + esc(String(r.at).replace('T', ' ')) : '';
+  if(!r.same) return '<div class="note" style="margin:3px 0 0">คลินิกตอบไว้ก่อนที่แก้รายการ — ยังไม่ใช่ไซส์นี้' + when + '</div>';
+  return r.answer === 'ok' ? '<div style="margin-top:3px"><span class="badge b-done">✓ คลินิกยืนยันไซส์แล้ว</span>' + when + '</div>' : '<div style="margin-top:3px"><span class="badge b-hold">✎ คลินิกขอเปลี่ยน</span> <b>' + esc(r.msg || '') + '</b>' + when + '</div>';
+}
 function abutOf(orderId){ return ABUTMENTS.find(a=>a.order_id === orderId) || null; }
 function canUploadAnyStep(emp){
   const e = emp === undefined ? CURRENT_EMPLOYEE : emp;
@@ -4236,7 +4255,7 @@ function renderAbutTab(){
   t.innerHTML = '<tr><th>เลขเคส</th><th>คลินิก</th><th>คนไข้</th><th>ตำแหน่งฟัน</th><th>ยี่ห้อ / รุ่น</th><th>จำนวน</th><th>ร้านที่สั่ง</th><th>สถานะ</th><th>ขอโดย</th><th>ค้าง</th><th>คาดว่าจะมา</th><th>เลขพัสดุ</th><th></th></tr>' +
     rows.map(({a, o})=>{
       const od = abutOverdue(a), dd = abutDays(a);
-      return `<tr><td>${caseLink(o)}</td><td>${esc(rpName(o, 'clinic'))}</td><td>${esc(o.patient || '-')}</td><td>${esc(o.position || '-')}</td><td>${a.brand ? esc(a.brand) + ' ' : ''}${abutSpecHtml(a.spec)}</td><td>${esc(a.qty || '-')}</td><td>${esc(a.supplier || '-')}</td>
+      return `<tr><td>${caseLink(o)}</td><td>${esc(rpName(o, 'clinic'))}</td><td>${esc(o.patient || '-')}</td><td>${esc(o.position || '-')}</td><td>${a.brand ? esc(a.brand) + ' ' : ''}${abutSpecHtml(a.spec)}${abutReplyChip(a)}</td><td>${esc(a.qty || '-')}</td><td>${esc(a.supplier || '-')}</td>
         <td><span class="badge ${AB_BADGE[a.status] || ''}">${esc(AB_STATUS[a.status] || a.status)}</span></td><td>${esc(a.requested_by || '-')}<div style="font-size:11px;color:var(--muted)">${esc(fmtStamp(a.requested_at))}</div></td>
         <td>${a.status === 'received' || a.status === 'cancelled' ? '-' : daysCell(dd)}</td><td>${a.eta ? esc(fmtDate(a.eta)) : '-'}${od ? `<div><span class="badge b-hold">เกิน ${od} วัน</span></div>` : ''}</td><td>${esc(a.tracking_no || '-')}</td>
         <td style="white-space:nowrap">${a.status === 'requested' ? `<button class="btn primary sm" data-ab-q="ordered" data-id="${esc(a.order_id)}">✓ สั่งแล้ว</button>` : ''}${a.status === 'ordered' ? `<button class="btn primary sm" data-ab-q="received" data-id="${esc(a.order_id)}">📦 รับของแล้ว</button>` : ''} <button class="btn ghost sm" data-open-case="${esc(a.order_id)}">✏️ รายละเอียด</button></td></tr>`;
@@ -4525,6 +4544,43 @@ function renderPending(){
     </tr>`).join('');
   bindCopyButtons(t);
 }
+// ---- ตรวจงานค้างรายหมอ: พิมพ์ชื่อหมอ → งานที่ยังไม่ส่งทั้งหมด (ทุกเดือน) + Abutment ที่รอ + งานที่อยู่แล็บนอก ----
+function dkKey(x){ return String(x || '').toLowerCase().replace(/[\s.​]+/g, ''); }
+function dkCases(q){
+  const k = dkKey(q); if(k.length < 2) return [];
+  return pendingBase().filter(r=>{ const d = dkKey(r.doctor); return d && (d.includes(k) || (d.length >= 4 && k.includes(d))); });
+}
+let DK_TEXT = '';
+function renderDoctorCheck(){
+  const out = document.getElementById('dk-out'), q = document.getElementById('dk-q'), lb = document.getElementById('dk-line'); if(!out || !q) return;
+  const raw = q.value.trim(); lb.style.display = 'none'; DK_TEXT = '';
+  if(raw.length < 2){ out.className = 'note'; out.innerHTML = 'พิมพ์ชื่อหมอด้านบน ระบบจะแสดงงานที่ยังไม่ส่งทั้งหมดของหมอคนนั้น'; return; }
+  const list = dkCases(raw).sort((a, b)=>{ const u = urgencyOf(b) - urgencyOf(a); if(u) return u; const x = currentDays(a), y = currentDays(b); return (y === '' ? -1 : y) - (x === '' ? -1 : x); });
+  out.className = '';
+  if(!list.length){ out.innerHTML = '<div class="note">ไม่พบงานค้างของ "' + esc(raw) + '" 🎉 (ลองพิมพ์ชื่อสั้นลง เช่น ชื่อจริงอย่างเดียว)</div>'; return; }
+  const names = [...new Set(list.map(r=>String(r.doctor || '').trim()).filter(Boolean))];
+  const ab = r=>{ const a = abutOf(r._id); return a && (a.status === 'requested' || a.status === 'ordered') ? a : null; };
+  const os = r=>{ const v = outsourceOf(r); return v && !v.back ? v : null; };
+  const nAb = list.filter(ab).length, nOs = list.filter(os).length, nLate = list.filter(r=>isOverdue(r) || (shipDiff(r) !== null && shipDiff(r) < 0)).length;
+  const clinics = {}; list.forEach(r=>{ const c = String(r.clinic || '-'); clinics[c] = (clinics[c] || 0) + 1; });
+  const chip = (t, c)=>`<span class="cpd-chip wal ${c || ''}" style="margin:2px 6px 2px 0">${t}</span>`;
+  const head = chip('งานค้าง ' + list.length + ' เคส') + (nLate ? chip('เลยกำหนด ' + nLate, 'neg') : '') + (nAb ? chip('🔩 รอ Abutment ' + nAb) : '') + (nOs ? chip('🏭 อยู่แล็บนอก ' + nOs) : '') + Object.keys(clinics).map(c=>chip(esc(c) + ' ' + clinics[c])).join('');
+  const rows = list.slice(0, 300).map(r=>{
+    const a = ab(r), v = os(r);
+    const extra = (a ? `<div class="note" style="margin:2px 0 0">🔩 Abutment: ${a.status === 'requested' ? 'รอสั่ง' : 'สั่งแล้ว รอของ'}</div>` : '') + (v ? `<div class="note" style="margin:2px 0 0">🏭 อยู่ที่ ${esc(v.lab)}${v.sent ? ' ตั้งแต่ ' + esc(fmtDate(v.sent)) : ''}</div>` : '');
+    return `<tr><td>${caseLink(r)}</td><td>${esc(r.clinic ?? '-')}</td><td>${esc(r.patient ?? '-')}</td><td>${esc(r.material ?? '-')}</td><td>${esc(fmtDate(r.date_received))}</td><td>${shipCell(r)}</td><td>${esc(fmtDate(r.appointment_date))}</td><td>${whereNowHtml(r).replace(/📍 /g, '')}${extra}</td><td>${daysCell(currentDays(r))}</td></tr>`;
+  }).join('');
+  out.innerHTML = `<div style="margin:4px 0">${names.length > 1 ? '<div class="note">ชื่อที่ตรงกัน: ' + names.map(esc).join(' • ') + '</div>' : ''}${head}</div><div class="tablewrap"><table><tr><th>เลขเคส</th><th>คลินิก</th><th>คนไข้</th><th>วัสดุ</th><th>วันรับงาน</th><th>วันส่งออก</th><th>วันนัด</th><th>ตอนนี้อยู่ที่</th><th>ค้างในแผนก</th></tr>${rows}</table></div>${list.length > 300 ? '<div class="note">แสดง 300 เคสแรก</div>' : ''}`;
+  bindCopyButtons(out);
+  DK_TEXT = 'งานค้างของ ' + names.join(' / ') + ' — ' + list.length + ' เคส (ณ ' + fmtDate(todayLocal()) + ')\n' + list.map(r=>{
+    const a = ab(r), v = os(r), d = currentDays(r);
+    return '• ' + (r.case_id || '-') + ' ' + (r.clinic || '') + ' / ' + (r.patient || '-') + ' — ' + currentDeptLabel(r) + (d !== '' ? ' (ค้าง ' + d + ' วัน)' : '') + (r.ship_date ? ' ส่งออก ' + fmtDate(r.ship_date) : '') + (a ? ' [รอ Abutment]' : '') + (v ? ' [อยู่แล็บนอก ' + v.lab + ']' : '');
+  }).join('\n');
+  lb.style.display = '';
+}
+document.getElementById('dk-q').addEventListener('input', renderDoctorCheck);
+document.getElementById('dk-clear').addEventListener('click', ()=>{ document.getElementById('dk-q').value = ''; renderDoctorCheck(); });
+document.getElementById('dk-line').addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(DK_TEXT); showToast('คัดลอกแล้ว — วางใน LINE ได้เลย'); }catch(e){ prompt('คัดลอกข้อความนี้', DK_TEXT); } });
 document.getElementById('pd-scope').addEventListener('change', renderPending);
 document.getElementById('pd-carry').addEventListener('change', renderPending);
 
@@ -7695,6 +7751,8 @@ init();
 
 // ---------- 🆕 อัปเดตระบบ (admin / CEO): เวอร์ชันล่าสุด + รายละเอียดที่เพิ่ม (ใหม่สุดอยู่บน) ----------
 const CHANGELOG = [
+  { rev: 197, server: 61, title: 'Abutment: คลินิกยืนยันไซส์', items: ['ในหน้าสถานะงานของคลินิก เคสที่รอสั่ง Abutment มีปุ่ม ยืนยันไซส์นี้ / ขอเปลี่ยน (พิมพ์ข้อความ)', 'ฝั่งแล็บเห็นทันที: แจ้งเตือนใน อย่าลืม และชิปในตารางรอ Abutment', 'ถ้าแล็บแก้รายการหลังคลินิกตอบ คำตอบเก่าจะไม่นับ ให้คลินิกยืนยันใหม่', 'ต้องใช้ Apps Script v61 + อัปโหลด clinic.html'] },
+  { rev: 196, server: 60, title: 'ตรวจงานค้างรายหมอ', items: ['หน้างานค้างมีช่อง ตรวจงานค้างรายหมอ: พิมพ์ชื่อหมอ เห็นเคสที่ยังไม่ส่งทั้งหมดของหมอนั้นทุกเดือน', 'บอกว่าอยู่แผนกไหน ค้างกี่วัน เลยกำหนดไหม รอ Abutment หรืออยู่แล็บนอก', 'ปุ่มคัดลอกข้อความส่ง LINE'] },
   { rev: 195, server: 60, title: 'คูปอง: ปิดคูปอง / ก้อนใหม่', items: ['กดปุ่ม ปิดคูปอง (หมดแล้ว) ในกระเป๋าคูปองของหมอ — ก้อนเก่าจบ ดูได้ว่าใช้กับเคสไหนบ้าง', 'ซี่ที่ใช้เกินก้อนเก่ายกไปหักจากก้อนใหม่ ที่เหลือ (ถ้ามี) ถูกตัดทิ้ง', 'เติมคูปองใหม่ = เริ่มนับก้อนใหม่ นับเฉพาะเคสหลังวันปิด', 'เปิดกลับ (ยกเลิกการปิด) ได้', 'ต้องใช้ Apps Script v60 (หน้าคลินิกนับตรงกับแอป รวมถึง ยกยอด ณ วันที่)'] },
   { rev: 194, server: 59, title: 'สั่ง Abutment: จำรหัสที่สั่งบ่อย', items: ['ฟอร์มสั่ง Abutment มีปุ่ม ⭐ สั่งบ่อย (สูงสุด 6 รหัส) กดแล้วเพิ่มเข้ารายการทันที ไม่ต้องเลือกยี่ห้อ/ชนิด/ขนาดใหม่ — จำแยกตามเครื่องที่ใช้ (เบราว์เซอร์)'] },
   { rev: 193, server: 59, title: 'คูปอง: เตือนวันที่ยกยอด', items: ['ตอนเพิ่มคูปอง ถ้าใส่ วันที่ยกยอด ที่ตรงหรือหลังเคสล่าสุดของหมอ (ทำให้เคสเก่าทั้งหมดไม่ถูกนับว่าใช้ไป) ระบบถามยืนยันก่อน'] },

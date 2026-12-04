@@ -33,7 +33,7 @@ button{background:var(--ink);color:#000;border:0;border-radius:10px;padding:13px
 .steps{display:flex;gap:4px;margin-top:14px;flex-wrap:wrap}
 .st{flex:1;min-width:84px;font-size:11.5px;color:var(--mute);border-top:3px solid var(--line);padding-top:5px}
 .st.done{border-color:#6b8f6b;color:#9fd29f}.st.doing{border-color:var(--accent);color:var(--accent);font-weight:500}.st.next{border-color:var(--accent);color:var(--ink)}
-.ab{margin-top:10px;font-size:13.5px;color:var(--warn);border-left:2px solid var(--warn);padding:2px 0 2px 10px}.ab.got{color:#9fd29f;border-color:#6b8f6b}.ab b{font-weight:500}.ab .sp{color:var(--mute);font-size:12.5px;margin:2px 0}.ab span{color:var(--mute)}
+.ab{margin-top:10px;font-size:13.5px;color:var(--warn);border-left:2px solid var(--warn);padding:2px 0 2px 10px}.ab.got{color:#9fd29f;border-color:#6b8f6b}.abr{margin-top:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13.5px}.abr button{padding:7px 16px;font-size:13px;margin:6px 8px 0 0}.abr button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.abr textarea{width:100%;min-height:54px;margin-top:8px;background:#0b0b0d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}.abr-f{display:none}.abr-ok{color:#9fd29f}.abr-ch{color:var(--warn)}.ab b{font-weight:500}.ab .sp{color:var(--mute);font-size:12.5px;margin:2px 0}.ab span{color:var(--mute)}
 .cp{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px;background:#08080a}.cpt{font-weight:500;margin-bottom:10px}
 .cpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.cpk{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cpk.zero .kl{color:var(--warn)}.cpk.neg .kl{color:#ff8a80}
 .kn{font-size:13.5px;color:var(--mute)}.kl{font-family:'Montserrat',system-ui,sans-serif;font-size:34px;font-weight:500;line-height:1.2;color:var(--accent)}.ks{font-size:12px;color:var(--mute)}
@@ -226,13 +226,20 @@ function go(){
     var inLab=r.cases.filter(function(c){return !c.delivered;}), sent=r.cases.filter(function(c){return c.delivered;}).sort(function(a,b){return String(b.shipped_at||'').localeCompare(String(a.shipped_at||''));});
     h+='<div id="exp" class="meta" style="margin:8px 0"></div>';
     h+='<div class="seg" id="seg"><button data-v="lab" class="on">🏭 อยู่ในแล็บ ('+inLab.length+')</button><button data-v="sent">✅ ส่งออกแล้ว ('+sent.length+')</button></div><div id="cases"></div>';
+    function abrHtml(c){      // the lab is about to order an abutment: the clinic can confirm the size or ask for a change (the lab sees it at once)
+      if(c.delivered||!(c.abutments||[]).some(function(a){ return a.state==='requested'; })) return '';
+      var r=c.abut_reply, h='<div class="abr" data-cid="'+esc(c.case_id)+'">';
+      if(r&&r.same) h+=r.answer==='ok'?'<div class="abr-ok">✓ คุณยืนยันไซส์นี้แล้ว</div>':'<div class="abr-ch">✎ คุณขอเปลี่ยน: '+esc(r.msg)+' — แล็บจะติดต่อกลับ</div>';
+      else if(r) h+='<div class="meta">แล็บปรับรายการแล้ว กรุณายืนยันอีกครั้ง</div>';
+      return h+'<div class="meta">ก่อนแล็บสั่ง รบกวนยืนยันไซส์/รุ่นด้านบน</div><button type="button" data-a="ok">✓ ยืนยันไซส์นี้</button><button type="button" class="ghost" data-a="ch">✎ ขอเปลี่ยน</button><div class="abr-f"><textarea maxlength="300" placeholder="พิมพ์ไซส์หรือรุ่นที่ต้องการ"></textarea><button type="button" class="abr-send">ส่งให้แล็บ</button></div></div>';
+    }
     function caseHtml(c){
       return '<div class="case'+(c.delivered?' done':'')+'"><div class="top"><span class="cid">'+esc(c.case_id)+'</span><span class="pill '+(c.delivered?'d':(/พัก/.test(c.status)?'h':''))+'">'+esc(pill(c))+'</span></div>'+
       '<div class="meta"><b>'+esc(c.patient||'-')+'</b>'+(c.doctor?' · '+esc(c.doctor):'')+' · '+esc(c.material||'')+(c.qty?' × '+esc(c.qty):'')+'</div>'+
       ((c.teeth||c.shade||c.implant_system)?'<div class="meta dt">'+(c.teeth?'🦷 ซี่ <b>'+esc(c.teeth)+'</b>':'')+(c.shade?' · สี <b>'+esc(c.shade)+'</b>':'')+(c.implant_system?' · รากเทียม <b>'+esc(c.implant_system)+'</b>':'')+'</div>':'')+
       '<div class="meta">รับงาน '+fd(c.date_received)+(c.ship_date?' · กำหนดส่งออก '+fd(c.ship_date):'')+(c.appointment_date?' · นัดคนไข้ '+fd(c.appointment_date):'')+(c.delivered&&c.shipped_at?' · <b>ส่งออกเมื่อ '+fd(c.shipped_at)+'</b>':'')+(c.tracking_no?' · เลขพัสดุ <b>'+esc(c.tracking_no)+'</b>':'')+'</div>'+
       (c.abutments&&c.abutments.length?c.abutments.map(function(a){ var ST={received:'ได้รับ Abutment แล้ว',ordered:'สั่งแล้ว รอของมาถึง',requested:'กำลังดำเนินการสั่ง'}; return '<div class="ab'+(a.state==='received'?' got':'')+'">🔩 <b>'+(a.state==='received'?'':'รอ ')+'Abutment: '+esc(a.brand)+'</b>'+(a.spec?'<div class="sp">'+esc(a.spec).split(' + ').join('<br>')+'</div>':'')+(a.note?'<div class="sp">'+esc(a.note).split(' / ').join('<br>')+'</div>':'')+'<span> — '+ST[a.state]+(a.qty>1&&!a.spec?' × '+a.qty:'')+'</span></div>'; }).join(''):'')+
-      '<div class="steps">'+c.stages.map(function(s){ return '<div class="st '+(s.state==='todo'?'':s.state)+'">'+esc(lab(s.label))+'</div>'; }).join('')+'</div></div>';
+      abrHtml(c)+'<div class="steps">'+c.stages.map(function(s){ return '<div class="st '+(s.state==='todo'?'':s.state)+'">'+esc(lab(s.label))+'</div>'; }).join('')+'</div></div>';
     }
     var TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], curM='all';
     function mkey(c){ return String(c.shipped_at||c.date_received||'').slice(0,7)||'-'; }
@@ -252,6 +259,18 @@ function go(){
         h2=inLab.length?inLab.map(caseHtml).join(''):'<div class="empty">ขณะนี้ไม่มีเคสที่อยู่ในแล็บ</div>';
       }
       document.getElementById('cases').innerHTML=h2;
+      [].forEach.call(document.querySelectorAll('.abr'),function(box){
+        var cid=box.getAttribute('data-cid'), cs=r.cases.filter(function(c){ return String(c.case_id)===cid; })[0];
+        function post(ans,msg){
+          fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'clinicAbutReply',code:CODE,case_id:cid,answer:ans,msg:msg})}).then(function(x){return x.json();}).then(function(j){
+            if(j&&j.ok){ cs.abut_reply={answer:ans,msg:msg,same:true}; drawCases(v); }
+            else alert(j&&j.error==='not_open'?'แล็บสั่ง Abutment ไปแล้ว ไม่สามารถเปลี่ยนได้ กรุณาแจ้งแล็บโดยตรง':(j&&j.error==='unknown_action'?'ระบบยังไม่พร้อมรับคำตอบนี้ กรุณาแจ้งแล็บโดยตรง':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'));
+          }).catch(function(){ alert('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'); });
+        }
+        box.querySelector('[data-a="ok"]').onclick=function(){ post('ok',''); };
+        box.querySelector('[data-a="ch"]').onclick=function(){ box.querySelector('.abr-f').style.display='block'; };
+        box.querySelector('.abr-send').onclick=function(){ var m=box.querySelector('textarea').value.trim(); if(m.length<2){ alert('พิมพ์ไซส์หรือรุ่นที่ต้องการ'); return; } post('change',m); };
+      });
       var ms=document.getElementById('mSel'); if(ms) ms.onchange=function(){ curM=ms.value; drawCases('sent'); };
       [].forEach.call(document.querySelectorAll('#seg button'),function(b){ b.className=b.getAttribute('data-v')===v?'on':''; });
     }
