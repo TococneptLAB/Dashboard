@@ -770,6 +770,7 @@ body.v2 .v2-kpi.late .v2-kn{color:#B42318;} body.v2 .v2-kpi.soon .v2-kn{color:#B
 body.v2 .v2-ks{font-size:14px;color:var(--g-mut);}
 body.v2 .v2-metaline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 12px;}
 body.v2 .v2-info{display:inline-flex;align-items:center;gap:6px;min-height:40px;border:1px solid var(--g-line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--g-ink);}
+body.v2 .v2-stale{min-height:40px;border:1px solid #E8883A;background:#FFF1E0;color:#7A3A00;border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;} body.v2 .v2-stale[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(232,136,58,.4);}
 body.v2 .v2-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"flow dept" "urgent urgent";gap:14px;align-items:start;}
 body.v2 .v2-flow{grid-area:flow;} body.v2 .v2-dept{grid-area:dept;} body.v2 .v2-urgent{grid-area:urgent;}
 body.v2 .v2-grid .card{margin:0;padding:16px 18px;border-radius:12px;min-width:0;}
@@ -1608,7 +1609,7 @@ const API_URL_BUILT = "https://script.google.com/macros/s/AKfycbyK9U_ljXjTmq8hE5
 let API_URL = API_URL_BUILT;
 const API_URL_OK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
 try{ const u = localStorage.getItem('totu_api_url'); if(u && API_URL_OK.test(u)) API_URL = u; }catch(e){}
-const APP_VERSION = "2026-12-28 รุ่น 209 (หน้าตาใหม่ แบบ A Graphite: เมนูซ้ายเข้ม แดชบอร์ดมีกราฟ 7 วัน/งานค้างรายแผนก · แถบบนแถวเดียว กระดิ่ง/บัญชี · มือถือแถบล่าง · สถานะแผนกเลือกแผนกเดียว)";
+const APP_VERSION = "2026-12-28 รุ่น 210 (หน้าตาใหม่ แบบ A Graphite: เมนูซ้ายเข้ม แดชบอร์ดมีกราฟ 7 วัน/งานค้างรายแผนก · แถบบนแถวเดียว กระดิ่ง/บัญชี · มือถือแถบล่าง · สถานะแผนกเลือกแผนกเดียว)";
 // ============================================================
 
 // ---------- Load embedded data ----------
@@ -8248,7 +8249,7 @@ init();
 
 // ---------- 🆕 อัปเดตระบบ (admin / CEO): เวอร์ชันล่าสุด + รายละเอียดที่เพิ่ม (ใหม่สุดอยู่บน) ----------
 const CHANGELOG = [
-  { rev: 209, server: 61, title: 'หน้าตาใหม่ (แบบ A Graphite)', items: ['เมนูซ้ายสีเข้มจัดกลุ่ม 7 หมวด พับได้ · แถบบนแถวเดียว: ค้นหา เดือน กระดิ่ง บัญชี (PIN/ออกจากระบบอยู่ในเมนูบัญชี) สร้างออเดอร์', 'แดชบอร์ด: การ์ด งานค้าง/ครบกำหนดวันนี้/เกินกำหนด/งานแก้ (กดดูรายการ นับเคสและซี่) + กราฟงานเข้า/ส่งออก 7 วัน + งานค้างรายแผนก + ตารางเคสเร่งด่วน', 'แจ้งเตือนใหม่ไม่เด้งกล่องดำแล้ว ดูที่เลขบนกระดิ่ง', 'งานค้าง: ค้นหา/กรองคลินิก แผนก วันส่ง สถานะ แยกงานชะลอ', 'สถานะแผนก: มือถือเลือกแผนกเดียว + ค้นหา เห็นคิวและปุ่มทำงานทันที', 'สร้างออเดอร์: แบ่ง 4 กลุ่ม มีสรุปก่อนบันทึก', 'มือถือ: แถบล่าง หน้าแรก/งานค้าง/แผนก/สร้าง/เพิ่มเติม ตารางเป็นการ์ด', 'ไม่เปลี่ยนข้อมูล สูตรราคา การหักคูปอง หรือ Apps Script (ยังเป็น v61)'] },
+  { rev: 210, server: 61, title: 'หน้าตาใหม่ (แบบ A Graphite) + ช่วยหาเคสค้างนาน', items: ['เมนูซ้ายสีเข้มจัดกลุ่ม 7 หมวด พับได้ · แถบบนแถวเดียว: ค้นหา เดือน กระดิ่ง บัญชี (PIN/ออกจากระบบอยู่ในเมนูบัญชี) สร้างออเดอร์', 'แดชบอร์ด: การ์ด งานค้าง/ครบกำหนดวันนี้/เกินกำหนด/งานแก้ (กดดูรายการ นับเคสและซี่) + กราฟงานเข้า/ส่งออก 7 วัน + งานค้างรายแผนก + ตารางเคสเร่งด่วน', 'แจ้งเตือนใหม่ไม่เด้งกล่องดำแล้ว ดูที่เลขบนกระดิ่ง', 'งานค้าง: ค้นหา/กรองคลินิก แผนก วันส่ง สถานะ แยกงานชะลอ', 'สถานะแผนก: มือถือเลือกแผนกเดียว + ค้นหา เห็นคิวและปุ่มทำงานทันที', 'สร้างออเดอร์: แบ่ง 4 กลุ่ม มีสรุปก่อนบันทึก', 'มือถือ: แถบล่าง หน้าแรก/งานค้าง/แผนก/สร้าง/เพิ่มเติม ตารางเป็นการ์ด', 'แดชบอร์ด: ปุ่ม “ค้างเกิน 14 วัน” ช่วยหาเคสที่อาจส่งไปแล้วแต่ยังไม่ปิด และตารางบอกสถานะรวมกับจำนวนวันที่รับงานมาของทุกเคส', 'ไม่เปลี่ยนข้อมูล สูตรราคา การหักคูปอง หรือ Apps Script (ยังเป็น v61)'] },
   { rev: 208, server: 61, title: 'คูปอง: กรองงานแก้ในผลค้นหาเคสของหมอ', items: ['เพิ่มตัวเลือก เคสแก้ + ไม่แก้ / ไม่รวมงานแก้ / เฉพาะงานแก้ ข้างช่องวันที่ — ใช้ร่วมกับชื่อหมอและช่วงวันที่ และส่งออก Excel/PDF ตามที่กรอง']},
   { rev: 207, server: 61, title: 'แก้ลิงก์เลขเคส คลิกขวาเปิดแท็บใหม่', items: ['เลขเคสที่เป็นลิงก์ทุกหน้า (ค้นหา คูปอง รายงาน ฯลฯ) คลิกขวา/เปิดในแท็บใหม่ ไปที่เคสนั้นโดยตรง (เดิมเปิดหน้าสร้างออเดอร์)', 'คลิกซ้ายยังเปิดหน้าต่างเคสเหมือนเดิม']},
   { rev: 206, server: 61, title: 'คูปอง: PDF ผลค้นหาเคสของหมอ', items: ['เพิ่มปุ่ม PDF ใต้ผลค้นหาเคสของหมอ (ตามที่แสดง: ชื่อหมอ ช่วงวันที่ ป้ายหมวด)', 'เคสในคูปองก้อนที่ปิดแล้ว แสดงเป็น ✓ นับหักคูปอง N ซี่ รวมกลุ่มเดียวกับเคสที่นับหักปกติ (เดิมเขียนว่า อยู่ในคูปองก้อนที่ปิดแล้ว)']},
@@ -9179,7 +9180,7 @@ if(typeof _st === 'function') window.showToast = function(m){ if(/^(🔔 แจ�
 
 // ---------- แดชบอร์ด V2 ----------
 let F = '', DEPT_F = '', SHOW_ALL = false;
-const DEF = {pend: 'งานค้าง', today: 'ครบกำหนดวันนี้', late: 'เกินกำหนด', rework: 'งานแก้'};
+const DEF = {pend: 'งานค้าง', today: 'ครบกำหนดวันนี้', late: 'เกินกำหนด', rework: 'งานแก้', old: 'ค้างเกิน 14 วัน'};
 const ymd = d=>{ const x = new Date(d); return x.getUTCFullYear() + '-' + String(x.getUTCMonth() + 1).padStart(2, '0') + '-' + String(x.getUTCDate()).padStart(2, '0'); };
 const addDay = (s, n)=>ymd(Date.parse(s + 'T00:00:00Z') + n * 86400000);
 const fmtShort = s=>{ const [y, m, d] = s.split('-'); return Number(d) + '/' + Number(m); };
@@ -9201,6 +9202,7 @@ function flowData(){
   });
   return {days, inn, out, noDate, sentTotal};
 }
+const ageOf = r=>{ const d = String(r.date_received || '').slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? -V.dayDiff(d) : -1; };
 const KP = [['pend', 'layers', ''], ['today', 'truck', 'soon'], ['late', 'alert', 'late'], ['rework', 'refresh', '']];
 function dashV2(){
   const view = $('#view-dash'); if(!view) return;
@@ -9211,7 +9213,7 @@ function dashV2(){
   const data = allData(), pend = data.filter(r=>PEND.includes(r.status));
   const head = `<div class="v2-dh"><h2 class="v2-h">ภาพรวมวันนี้</h2><p class="v2-date">${esc2(thLong(TODAY))}</p></div>`;
   if(!data.length){ box.innerHTML = head + '<div class="card">' + stateBox('empty', 'ยังไม่มีเคสในเดือนที่เลือก ลองเปลี่ยนเดือน หรือกด "สร้างออเดอร์"') + '</div>'; return; }
-  const sets = {pend, today: pend.filter(r=>dueOf(r).k === 'today'), late: data.filter(r=>isOverdue(r)), rework: pend.filter(r=>r.is_rework === true)};
+  const sets = {pend, today: pend.filter(r=>dueOf(r).k === 'today'), late: data.filter(r=>isOverdue(r)), rework: pend.filter(r=>r.is_rework === true), old: pend.filter(r=>ageOf(r) > 14)};
   const sum = a=>a.reduce((s, r)=>s + qtyOf(r), 0), noDue = pend.filter(r=>dueOf(r).k === 'none');
   const grp = r=>(sets.today.includes(r) ? 1 : 0) + (sets.late.includes(r) ? 1 : 0) + (sets.rework.includes(r) ? 1 : 0), multi = pend.filter(r=>grp(r) >= 2).length;
   const kpi = KP.map(([k, icn, c])=>`<button type="button" class="v2-kpi ${c}" data-k="${k}" aria-pressed="${F === k}"><span class="v2-kic ${c}">${ic(I[icn])}</span><span class="v2-kt"><span class="v2-kl">${DEF[k]}</span><span class="v2-kn">${sets[k].length.toLocaleString()}<small> เคส</small></span><span class="v2-ks">${sum(sets[k]).toLocaleString()} ซี่</span></span></button>`).join('');
@@ -9220,7 +9222,7 @@ function dashV2(){
   const rows = base.slice().sort(byUrgency), limit = (F || DEPT_F || SHOW_ALL) ? 120 : 8, shown = rows.slice(0, limit);
   const dl = DEPT_F ? ((DEPARTMENTS.find(d=>d.key === DEPT_F) || {}).label || DEPT_F) : '';
   const tr = r=>{ const u = dueOf(r), pr = r.priority ? chip('late', r.priority) : '<span class="v2-dim">—</span>';
-    return `<tr class="${u.k === 'late' ? 'pv-late' : (u.k === 'today' || u.k === 'soon') ? 'pv-soon' : ''}"><td class="v2-c-id" data-label="เลขเคส">${caseLink(r)}</td><td data-label="ชนิดงาน">${esc2(typeOf(r))}</td><td class="v2-c-cl" data-label="คลินิก">${esc2(r.clinic || '-')}</td><td class="num" data-label="จำนวนซี่">${qtyOf(r)} ซี่</td><td data-label="แผนกปัจจุบัน">${esc2(V.deptLabelOf(r))}</td><td data-label="กำหนดส่ง (วันนัด)">${u.k === 'none' ? chip('none', 'ยังไม่ระบุ') : esc2(th(String(r.appointment_date).slice(0, 10)))}${r.ship_date ? `<span class="pv-sub">ส่งออก ${esc2(th(String(r.ship_date).slice(0, 10)))}</span>` : ''}</td><td data-label="สถานะ">${chip(u.c, u.t)}${r.status === 'ชะลอเคส' ? ' ' + chip('hold', 'ชะลอเคส') : ''}</td><td data-label="ความสำคัญ">${pr}</td></tr>`; };
+    return `<tr class="${u.k === 'late' ? 'pv-late' : (u.k === 'today' || u.k === 'soon') ? 'pv-soon' : ''}"><td class="v2-c-id" data-label="เลขเคส">${caseLink(r)}</td><td data-label="ชนิดงาน">${esc2(typeOf(r))}</td><td class="v2-c-cl" data-label="คลินิก">${esc2(r.clinic || '-')}</td><td class="num" data-label="จำนวนซี่">${qtyOf(r)} ซี่</td><td data-label="แผนกปัจจุบัน">${activeDeptsOf(r).length ? esc2(V.deptLabelOf(r)) : chip('ok', 'ครบทุกขั้นแล้ว')}</td><td data-label="กำหนดส่ง (วันนัด)">${u.k === 'none' ? chip('none', 'ยังไม่ระบุ') : esc2(th(String(r.appointment_date).slice(0, 10)))}${r.ship_date ? `<span class="pv-sub">ส่งออก ${esc2(th(String(r.ship_date).slice(0, 10)))}</span>` : ''}</td><td data-label="สถานะ">${chip(u.c, u.t)}${r.status === 'ชะลอเคส' ? ' ' + chip('hold', 'ชะลอเคส') : ''}<span class="pv-sub">สถานะรวม: ${esc2(r.status)}${ageOf(r) >= 0 ? ' • รับงานมา ' + ageOf(r) + ' วัน' : ''}</span></td><td data-label="ความสำคัญ">${pr}</td></tr>`; };
   const flt = (F || DEPT_F) ? `<span class="v2-fchip">กรอง: ${[F ? DEF[F] : '', dl ? 'แผนก ' + esc2(dl) : ''].filter(Boolean).join(' + ')} • ${rows.length} เคส ${sum(rows).toLocaleString()} ซี่</span><button type="button" class="btn ghost sm" id="v2-clear">ล้างตัวกรอง</button>` : '';
   const more = (!F && !DEPT_F && !SHOW_ALL && rows.length > 8) ? `<button type="button" class="v2-more" id="v2-more">ดูทั้งหมด (${rows.length} เคส)</button>` : (SHOW_ALL && !F && !DEPT_F && rows.length > 8 ? `<button type="button" class="v2-more" id="v2-less">ย่อรายการ</button>` : '');
   const table = rows.length ? `<div class="pv-wrap v2-wrap"><table class="pv-table v2-table"><thead><tr><th>เลขเคส</th><th>ชนิดงาน</th><th>คลินิก</th><th class="num">จำนวนซี่</th><th>แผนกปัจจุบัน</th><th>กำหนดส่ง (วันนัด)</th><th>สถานะ</th><th>ความสำคัญ</th></tr></thead><tbody>${shown.map(tr).join('')}</tbody></table></div>${more}` : stateBox('empty', 'ไม่มีรายการตรงกับตัวกรองนี้');
@@ -9230,16 +9232,17 @@ function dashV2(){
   const bars = per.length ? per.map(d=>`<button type="button" class="v2-bar" data-d="${esc2(d.key)}" aria-pressed="${DEPT_F === d.key}" aria-label="${esc2(d.label)} ${d.n} เคส ${d.q} ซี่ กดเพื่อกรองรายการ"><span class="v2-bl">${esc2(d.label)}</span><span class="v2-btr"><span class="v2-bfill" style="width:${Math.round(d.n / mx * 100)}%"></span></span><span class="v2-bn">${d.n}</span></button>`).join('') : '<p class="v2-dim">ไม่มีงานค้างในแผนก</p>';
   const fl = flowData();
   box.innerHTML = head + `<div class="v2-kpis" role="group" aria-label="สรุปงานที่ต้องติดตาม">${kpi}</div>` +
-    `<div class="v2-metaline"><button type="button" class="v2-info" id="v2-info" aria-expanded="false" aria-controls="v2-info-pop">${ic(I.info)}<span>วิธีนับยอด</span></button>${noDue.length ? chip('none', 'ยังไม่ระบุวันส่ง ' + noDue.length + ' เคส (ไม่นับเป็นครบกำหนดวันนี้)') : ''}</div>` +
+    `<div class="v2-metaline"><button type="button" class="v2-info" id="v2-info" aria-expanded="false" aria-controls="v2-info-pop">${ic(I.info)}<span>วิธีนับยอด</span></button>${sets.old.length ? `<button type="button" class="v2-stale" id="v2-stale" aria-pressed="${F === 'old'}">ค้างเกิน 14 วัน ${sets.old.length} เคส — กดดู (บางเคสอาจส่งไปแล้วแต่ยังไม่ได้ตั้งเป็น “ส่งแล้ว”)</button>` : ''}${noDue.length ? chip('none', 'ยังไม่ระบุวันส่ง ' + noDue.length + ' เคส (ไม่นับเป็นครบกำหนดวันนี้)') : ''}</div>` +
     `<div class="v2-grid"><section class="card v2-urgent" id="v2-follow" aria-labelledby="v2-uh"><div class="v2-ch"><h3 id="v2-uh">เคสเร่งด่วน / งานที่ต้องติดตาม</h3><div class="v2-fl">${flt}</div></div>${table}</section>` +
     `<section class="card v2-flow" aria-labelledby="v2-fh"><div class="v2-ch"><h3 id="v2-fh">งานเข้า vs งานส่งออก</h3><span class="v2-dim">7 วันล่าสุด (จำนวนเคส)</span></div><div id="v2-chart" class="v2-chart"></div><p class="v2-note" id="v2-flownote"></p></section>` +
-    `<section class="card v2-dept" aria-labelledby="v2-dh2"><div class="v2-ch"><h3 id="v2-dh2">งานค้างตามแผนก</h3><span class="v2-dim">กดแถบเพื่อกรองรายการ</span></div><div class="v2-bars">${bars}</div><p class="v2-note">เคสที่อยู่หลายแผนกพร้อมกันจะนับทุกแผนก ผลรวมจึงอาจมากกว่างานค้างทั้งหมด</p></section></div>`;
+    `<section class="card v2-dept" aria-labelledby="v2-dh2"><div class="v2-ch"><h3 id="v2-dh2">งานค้างตามแผนก</h3><span class="v2-dim">กดแถบเพื่อกรองรายการ</span></div><div class="v2-bars">${bars}</div><p class="v2-note">แถบนี้นับเคสที่ "รอทำหรือกำลังทำ" อยู่ที่ขั้นนั้นตอนนี้ เคสที่ตั้งเป็น "ส่งแล้ว" ไม่นับ เคสที่อยู่หลายขั้นพร้อมกันจะนับทุกขั้น ผลรวมจึงอาจมากกว่างานค้างทั้งหมด</p></section></div>`;
   const oldp = $('#v2-info-pop'); if(oldp){ if(openPop && openPop.panel === oldp) openPop = null; oldp.remove(); }
   const pop = document.createElement('div'); pop.id = 'v2-info-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'วิธีนับยอด');
-  pop.innerHTML = `<h3>วิธีนับยอด</h3><ul><li><b>งานค้าง</b> = เคสสถานะ "รับเข้าระบบ" และ "ชะลอเคส"</li><li><b>ครบกำหนดวันนี้</b> = งานค้างที่วันนัด (appointment_date) ตรงกับวันนี้ตามเวลาไทย</li><li><b>เกินกำหนด</b> = นับด้วยฟังก์ชันเดิมของระบบ (isOverdue): วันนัดผ่านไปแล้วและยังไม่ส่ง</li><li><b>งานแก้</b> = งานค้างที่ติดเครื่องหมายงานแก้</li><li>"วันนัด" = วันนัดคนไข้, "วันส่งออก" = วันที่ทีมผลิตต้องส่ง (ship_date), "วันส่งจริง" = วันที่ติ๊กเสร็จขั้นจัดส่ง</li><li>เคสที่ไม่มีวันนัดแสดง "ยังไม่ระบุ" ไม่นับเป็นวันนี้</li><li>เคสอยู่ได้หลายกลุ่ม (เช่น งานแก้ที่เกินกำหนด) จึงรวมการ์ดแล้วอาจมากกว่างานค้าง</li><li>กราฟ: งานเข้า = นับตามวันรับงาน (date_received) ส่วนงานส่งออก = นับตามวันส่งจริงเท่านั้น เคสที่ส่งแล้วแต่ไม่มีวันส่งจริงจะไม่ถูกนับและแจ้งไว้ใต้กราฟ ไม่ใช้เคสยกเลิก</li></ul>`;
+  pop.innerHTML = `<h3>วิธีนับยอด</h3><ul><li><b>งานค้าง</b> = เคสสถานะ "รับเข้าระบบ" และ "ชะลอเคส"</li><li><b>ครบกำหนดวันนี้</b> = งานค้างที่วันนัด (appointment_date) ตรงกับวันนี้ตามเวลาไทย</li><li><b>เกินกำหนด</b> = นับด้วยฟังก์ชันเดิมของระบบ (isOverdue): วันนัดผ่านไปแล้วและยังไม่ส่ง</li><li><b>งานแก้</b> = งานค้างที่ติดเครื่องหมายงานแก้</li><li>"วันนัด" = วันนัดคนไข้, "วันส่งออก" = วันที่ทีมผลิตต้องส่ง (ship_date), "วันส่งจริง" = วันที่ติ๊กเสร็จขั้นจัดส่ง</li><li>เคสที่ไม่มีวันนัดแสดง "ยังไม่ระบุ" ไม่นับเป็นวันนี้</li><li><b>ค้างเกิน 14 วัน</b> = งานค้างที่วันรับงานผ่านมาเกิน 14 วัน (ตัวกรองช่วยหาเคสที่อาจส่งไปแล้วแต่ยังไม่ปิด) ระบบนับเป็นงานค้างจนกว่าสถานะรวมจะเป็น “ส่งแล้ว” หรือติ๊ก DELIVERY เสร็จ</li><li>เคสอยู่ได้หลายกลุ่ม (เช่น งานแก้ที่เกินกำหนด) จึงรวมการ์ดแล้วอาจมากกว่างานค้าง</li><li>กราฟ: งานเข้า = นับตามวันรับงาน (date_received) ส่วนงานส่งออก = นับตามวันส่งจริงเท่านั้น เคสที่ส่งแล้วแต่ไม่มีวันส่งจริงจะไม่ถูกนับและแจ้งไว้ใต้กราฟ ไม่ใช้เคสยกเลิก</li></ul>`;
   mkPop($('#v2-info', box), pop);
   $$('.v2-kpi', box).forEach(b=>b.addEventListener('click', ()=>{ F = F === b.dataset.k ? '' : b.dataset.k; SHOW_ALL = false; dashV2(); const f = $('#v2-follow'); if(f && mobile()) f.scrollIntoView({block: 'nearest'}); }));
   $$('.v2-bar', box).forEach(b=>b.addEventListener('click', ()=>{ DEPT_F = DEPT_F === b.dataset.d ? '' : b.dataset.d; dashV2(); const f = $('#v2-follow'); if(f) f.scrollIntoView({block: 'nearest'}); }));
+  const st2 = $('#v2-stale', box); if(st2) st2.addEventListener('click', ()=>{ F = F === 'old' ? '' : 'old'; SHOW_ALL = false; dashV2(); const f = $('#v2-follow'); if(f) f.scrollIntoView({block: 'nearest'}); });
   const c = $('#v2-clear', box); if(c) c.addEventListener('click', ()=>{ F = ''; DEPT_F = ''; SHOW_ALL = false; dashV2(); });
   const mo = $('#v2-more', box); if(mo) mo.addEventListener('click', ()=>{ SHOW_ALL = true; dashV2(); }); const le = $('#v2-less', box); if(le) le.addEventListener('click', ()=>{ SHOW_ALL = false; dashV2(); });
   drawChart(fl);
